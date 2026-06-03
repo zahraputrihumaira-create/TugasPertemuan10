@@ -35,9 +35,10 @@ class MasyarakatController extends Controller
                          ->with('success', 'Data warga ' . $request->nama . ' berhasil disimpan!');
     }
 
-    public function show($id)
+    public function show(Masyarakat $masyarakat ): Masyarakat
     {
-        return 'Halo, ini adalah pesan dari Method SHOW untuk ID: ' . $id;
+        $masyarakat = Masyarakat::with('keluhans')->where('id', $masyarakat->id)->first();
+        return $masyarakat;
     }
 
     public function destroy(string $id)
@@ -46,7 +47,9 @@ class MasyarakatController extends Controller
     }
     public function edit(String $id)
 {
-    $masyarakat = Masyarakat::find($id);
+    $masyarakat = Masyarakat::findOrFail($id); 
+
+return view('masyarakat.edit', compact('masyarakat'));
 
     return view('masyarakat.edit', compact('masyarakat'));
 }

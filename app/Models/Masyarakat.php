@@ -13,4 +13,8 @@ class Masyarakat extends Model
         'alamat',
         'jenis_kelamin'
     ];
+    public function keluhan()
+    {
+        return $this->hasMany(keluhan::class, 'masyarakat_id');
+    }
 }
